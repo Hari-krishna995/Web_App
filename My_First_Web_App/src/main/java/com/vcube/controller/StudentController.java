@@ -54,10 +54,10 @@ public class StudentController extends HttpServlet {
 		String status = sd.insertStudent(s);
 
 		if (status.equals("Succes")) {
-			RequestDispatcher rd = request.getRequestDispatcher("Login.html");
+			RequestDispatcher rd = request.getRequestDispatcher("Login.jsp");
 			rd.forward(request, response);
 		} else {
-			RequestDispatcher rd = request.getRequestDispatcher("index.html");
+			RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
 			rd.forward(request, response);
 		}
 

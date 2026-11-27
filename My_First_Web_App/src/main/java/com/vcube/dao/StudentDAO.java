@@ -2,7 +2,9 @@ package com.vcube.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
+import com.vcube.model.Login;
 import com.vcube.model.Student;
 import com.vcube.utility.DBConnection;
 
@@ -31,4 +33,27 @@ public class StudentDAO implements StudentDAOInterface {
 		return status;
 	}
 
+	@Override
+	public String SelectStudentByUsername(Login l) {
+		try {
+			con = DBConnection.getConnections();
+			PreparedStatement ps = con.prepareStatement("select * from Student where username=? and password=?");
+			ps.setString(1, l.getUsername());
+			ps.setString(2, l.getPassword());
+
+			int count = 0;
+			ResultSet rs = ps.executeQuery();
+			if (rs.next()) {
+				count++;
+			}
+			if (count > 0)
+				status = "Succes";
+		} catch (
+
+		Exception e) {
+			System.out.println(e);
+		}
+
+		return status;
+	}
 }

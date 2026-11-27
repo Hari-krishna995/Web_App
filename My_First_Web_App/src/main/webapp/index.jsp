@@ -1,4 +1,5 @@
-
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,92 +16,99 @@
         }
 
         body {
-            background-color: #f2f4f8;
+            background: #f2f4f8;
+            min-height: 100vh;
         }
 
+        /* Navbar */
         .navbar {
-            background-color: #222;
+            background: #222;
             color: white;
-            padding: 18px 40px;
+            padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .logo {
-            font-size: 24px;
+            font-size: 25px;
             font-weight: bold;
         }
 
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 25px;
+            gap: 30px;
         }
 
         .nav-links a {
             color: white;
             text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
         }
 
-        .menu-btn {
-            display: none;
-            font-size: 25px;
-            cursor: pointer;
+        .nav-links a:hover {
+            color: #00aaff;
         }
 
+        /* Form Container */
         .container {
             width: 400px;
             max-width: 90%;
-            background-color: white;
+            background: white;
             margin: 40px auto;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 30px 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
         }
 
         h2 {
             text-align: center;
             margin-bottom: 25px;
+            color: #222;
         }
 
         label {
             display: block;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
             font-weight: bold;
+            color: #333;
         }
 
         input {
             width: 100%;
-            padding: 11px;
-            margin-bottom: 18px;
+            padding: 12px;
+            margin-bottom: 17px;
             border: 1px solid #ccc;
-            border-radius: 5px;
+            border-radius: 6px;
+            font-size: 15px;
         }
 
         input:focus {
-            border-color: #007bff;
             outline: none;
+            border-color: #007bff;
         }
 
         button {
             width: 100%;
-            padding: 12px;
-            background-color: #007bff;
+            padding: 13px;
+            background: #007bff;
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 6px;
             font-size: 16px;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         button:hover {
-            background-color: #0056b3;
+            background: #0056b3;
         }
 
         .login-link {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 22px;
             font-size: 14px;
         }
 
@@ -110,29 +118,23 @@
             font-weight: bold;
         }
 
-        @media(max-width:768px) {
+        /* Responsive Design */
+        @media(max-width: 600px) {
             .navbar {
-                padding: 15px 20px;
-            }
-
-            .menu-btn {
-                display: block;
+                padding: 18px 5%;
+                flex-direction: column;
+                gap: 15px;
             }
 
             .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 60px;
-                right: 0;
-                width: 100%;
-                background-color: #222;
-                text-align: center;
-                padding: 20px;
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
             }
 
-            .nav-links.active {
-                display: flex;
+            .container {
+                margin: 30px auto;
+                padding: 25px;
             }
         }
     </style>
@@ -141,23 +143,24 @@
 <body>
 
     <nav class="navbar">
+
         <div class="logo">MyWebsite</div>
 
-        <div class="menu-btn" onclick="toggleMenu()">☰</div>
-
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Contact</a></li>
+        <ul class="nav-links">
+            <li><a href="Dashboard.html">Home</a></li>
+            <li><a href="Dashboard.html#about">About</a></li>
+            <li><a href="Dashboard.html#services">Services</a></li>
+            <li><a href="Dashboard.html#contact">Contact</a></li>
         </ul>
+
     </nav>
 
     <div class="container">
 
         <h2>Register</h2>
 
-        <form name="registration"method="post" action="StudentController">
+        <form name="registration" method="post"
+              action="StudentController">
 
             <label>First Name</label>
             <input type="text" name="firstName"
@@ -174,10 +177,10 @@
             <label>Password</label>
             <input type="password" name="password"
                    placeholder="Enter Password" required>
-                   
+
             <label>Confirm Password</label>
             <input type="password" name="confirmpassword"
-                   placeholder="Enter Confirm Password" required>      
+                   placeholder="Enter Confirm Password" required>
 
             <button type="submit">Register</button>
 
@@ -185,16 +188,10 @@
 
         <p class="login-link">
             Already have an account?
-            <a href="Login.html">Login</a>
+            <a href="Login.jsp">Login</a>
         </p>
 
     </div>
-
-    <script>
-        function toggleMenu() {
-            document.getElementById("navLinks").classList.toggle("active");
-        }
-    </script>
 
 </body>
 </html>
